@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Attendance</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-light p-4">
+
+  <div class="container bg-white p-4 rounded shadow-sm" style="max-width: 700px;">
+    <h4 class="mb-3 text-center">Real-Time Classroom Attendance</h4>
+    <canvas id="attendanceChart"></canvas>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('attendanceChart');
+
+    const chart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: [],
+        datasets: [{
+          label: 'Students Present',
+          data: [],
+          backgroundColor: 'rgba(13, 110, 253, 0.7)',
+          borderColor: 'rgba(13, 110, 253, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            suggestedMax: 60
+          }
+        }
+      }
+    });
+
+    function addAttendanceRecord() {
+      const timeLabel = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const attendance = Math.floor(Math.random() * 25) + 30;
+
+      if (chart.data.labels.length >= 8) {
+        chart.data.labels.shift();
+        chart.data.datasets[0].data.shift();
+      }
+
+      chart.data.labels.push(timeLabel);
+      chart.data.datasets[0].data.push(attendance);
+      chart.update();
+    }
+
+    addAttendanceRecord();
+    setInterval(addAttendanceRecord, 3000);
+  </script>
+</body>
+</html>
